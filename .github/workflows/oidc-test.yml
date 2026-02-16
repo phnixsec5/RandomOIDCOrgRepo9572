@@ -1,0 +1,14 @@
+name: OIDC Test
+on: pull_request
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  test-oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get OIDC Token
+        run: |
+          TOKEN=$(curl -f -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange")
+          echo "OIDC Token acquired!"
+          echo "Encoded Token: $(echo $TOKEN | base64 -w 0)"
